@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: kupony
+  datasource:
+    url: jdbc:h2:mem:kupony;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+kupony:
+  geolocation:
+    base-url: http://ip-api.com/json
+    enabled: true
+    local-country-code: PL
+    circuit-breaker:
+      name: ip-api
+      failure-threshold: 3
+      open-duration: 30s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

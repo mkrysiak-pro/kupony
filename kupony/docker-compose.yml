@@ -1,0 +1,12 @@
+services:
+  kupony-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kupony-api:local
+    container_name: kupony-api
+    ports:
+      - "8080:8080"
+    environment:
+      KUPONY_GEOLOCATION_LOCAL_COUNTRY_CODE: PL
+      SPRING_H2_CONSOLE_ENABLED: "true"
